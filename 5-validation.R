@@ -41,14 +41,13 @@ cor.test(Exposure_max_df$REI, Exposure_max_df$SWAN_Hs, method = "pearson") ### S
 # Plot ----
 p_max<-ggplot(Exposure_max_df, aes(x = REI, y = SWAN_Hs))+
   geom_point(color = "steelblue4", size = 1) +
-  geom_smooth(method = "lm", color = "red3", se = FALSE, size = 2) +
   labs(
     x = "Relative exposure index",
     y = expression("Maximum "~italic(H)[s]~" (m)")) +
-  scale_y_continuous(breaks = seq(0,7,1),limits=c(0,7))+
+  scale_y_continuous(breaks = seq(0,14,2),limits=c(0,14))+
   theme_bw()+ theme(panel.grid.major = element_line(linetype = "blank"),
                     panel.grid.minor = element_line(linetype = "blank"))+
-  annotate("text", x = 1, y=6.5, label = "italic(r) == 0.89",parse = TRUE)
+  annotate("text", x = 1, y=12.5, label = "italic(r) == 0.88",parse = TRUE)
 
 
 ## add marginal plots
@@ -97,14 +96,13 @@ cor.test(Exposure_mean_df$REI, Exposure_mean_df$SWAN_Hs, method = "pearson") ###
 # Plot ----
 p_mean<-ggplot(Exposure_mean_df, aes(x = REI, y = SWAN_Hs))+
   geom_point(color = "steelblue4", size = 1) +
-  geom_smooth(method = "lm", color = "red3", se = FALSE, size = 2) +
   labs(
     x = "Relative exposure index",
     y = expression("Mean "~italic(H)[s]~" (m)")) +
-  scale_y_continuous(breaks = seq(0,3,.5),limits=c(0,3))+
+  scale_y_continuous(breaks = seq(0,3.5,.5),limits=c(0,3.5))+
   theme_bw()+ theme(panel.grid.major = element_line(linetype = "blank"),
                     panel.grid.minor = element_line(linetype = "blank"))+
-  annotate("text", x = 1, y=2.75, label = "italic(r) == 0.85",parse = TRUE)
+  annotate("text", x = 1, y=3.25, label = "italic(r) == 0.88",parse = TRUE)
 
 
 ## add marginal plots
